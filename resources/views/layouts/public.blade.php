@@ -9,24 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
-        
-        /* Navbar */
         .navbar-custom { background-color: #1e293b; padding: 12px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
         .navbar-custom .navbar-brand { color: white; font-size: 1.5rem; display: flex; align-items: center; letter-spacing: 0.5px;}
         .navbar-custom .navbar-brand img { height: 40px; width: 40px; object-fit: contain; background-color: white; padding: 4px; border-radius: 10px; margin-right: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
-        
-        /* Styling Brand Text Modern */
-        .brand-text-custom { font-weight: 300; } /* Untuk kata 'Lab' */
-        .brand-text-custom span { font-weight: 700; color: #3b82f6; } /* Untuk kata 'Inventory' */
-
+        .brand-text-custom { font-weight: 300; }
+        .brand-text-custom span { font-weight: 700; color: #3b82f6; }
         .navbar-custom .nav-link { color: #cbd5e1; font-weight: 500; margin: 0 10px; transition: 0.3s; position: relative; font-size: 0.95rem;}
         .navbar-custom .nav-link:hover, .navbar-custom .nav-link.active { color: white; }
-        .navbar-custom .nav-link.active::after {
-            content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 3px;
-            background-color: #3b82f6; border-radius: 2px;
-        }
-
-        /* Footer */
+        .navbar-custom .nav-link.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 3px; background-color: #3b82f6; border-radius: 2px; }
         footer { background-color: #0f172a; color: #94a3b8; padding: 60px 0 20px; margin-top: auto; border-top: 5px solid #3b82f6; }
         footer a { color: #94a3b8; text-decoration: none; transition: 0.3s; }
         footer a:hover { color: white; padding-left: 5px; }
@@ -34,7 +24,6 @@
 </head>
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container">
             <a class="navbar-brand" href="{{ route('home') }}">
@@ -49,6 +38,7 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('layanan') ? 'active' : '' }}" href="{{ route('layanan') }}">Layanan</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('inventaris') ? 'active' : '' }}" href="{{ route('inventaris') }}">Data Sarana</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('tentang') ? 'active' : '' }}" href="{{ route('tentang') }}">Tentang</a></li>
                     <li class="nav-item ms-4">
                         <a href="{{ route('login') }}" class="btn btn-primary rounded-pill px-4 shadow fw-bold">Login Admin <i class="bi bi-box-arrow-in-right ms-1"></i></a>
@@ -58,10 +48,8 @@
         </div>
     </nav>
 
-    <!-- Konten Halaman -->
     @yield('content')
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <div class="row g-4">
@@ -78,6 +66,7 @@
                         <li class="mb-2"><a href="{{ route('home') }}">Home</a></li>
                         <li class="mb-2"><a href="{{ route('layanan') }}">Layanan</a></li>
                         <li class="mb-2"><a href="{{ route('inventaris') }}">Data Sarana</a></li>
+                        <li class="mb-2"><a href="{{ route('gallery') }}">Gallery</a></li>
                         <li class="mb-2"><a href="{{ route('tentang') }}">Tentang</a></li>
                     </ul>
                 </div>

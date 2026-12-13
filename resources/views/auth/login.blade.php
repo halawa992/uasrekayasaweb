@@ -171,7 +171,7 @@
 
         <div class="info-box">
             <!-- INFO AKUN YANG KAMU UBAH -->
-            <div>User: <b>Ifolala</b> | Pass: <b>251011700436</b></div>
+            <div>User: <b>Ifolala@gmail.com</b> | Pass: <b>251011700436</b></div>
         </div>
 
         <!-- Menu Kembali ke Dashboard/Home -->

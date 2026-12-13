@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SaranaPrasaranaController;
-use App\Http\Controllers\AdminUserController; // <-- TAMBAHKAN INI
+use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminGalleryController;
 use App\Models\SaranaPrasarana;
+use App\Models\Gallery;
 
 // Halaman Depan (Publik)
 Route::get('/', function () {
@@ -27,6 +29,11 @@ Route::get('/inventaris', function (Request $request) {
     return view('public.inventaris', compact('sarana'));
 })->name('inventaris');
 
+Route::get('/gallery', function () {
+    $galleries = Gallery::latest()->get();
+    return view('public.gallery', compact('galleries'));
+})->name('gallery');
+
 Route::get('/tentang', function () {
     return view('public.tentang');
 })->name('tentang');
@@ -45,6 +52,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('sarana', SaranaPrasaranaController::class);
     Route::get('/sarana/pdf/export', [SaranaPrasaranaController::class, 'exportPdf'])->name('sarana.pdf');
     
-    // TAMBAHKAN ROUTE INI
     Route::resource('users', AdminUserController::class); 
+    Route::resource('gallery', AdminGalleryController::class);
 });
